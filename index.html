@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtSwimSchool — Sekolah Renang Terstruktur di Purwakarta</title>
+  <meta name="description" content="Les renang anak, dewasa, prestasi, hingga kelas inklusi di Purwakarta bersama pelatih bersertifikat. Tersedia Free Trial Class di 5 lokasi kolam." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- 1. NAVBAR (STICKY & STERIL DARI PORTAL INTERNAL) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-slate-900">
+        <span class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-sm font-bold">AS</span>
+        <span>ArtSwim<span class="text-brand-600">School</span></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#program" class="hover:text-brand-600 transition">Program & Biaya</a>
+        <a href="#lokasi" class="hover:text-brand-600 transition">Lokasi Kolam</a>
+        <a href="#alur" class="hover:text-brand-600 transition">Alur Daftar</a>
+        <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="bukaModalDaftar()" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition shadow-sm">
+          Daftar Free Trial
+        </button>
+        <!-- Mobile Menu Button -->
+        <button id="btnMobileMenu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-3 text-sm font-medium text-slate-600">
+      <a href="#program" class="block py-1.5 hover:text-brand-600">Program & Biaya</a>
+      <a href="#lokasi" class="block py-1.5 hover:text-brand-600">Lokasi Kolam</a>
+      <a href="#alur" class="block py-1.5 hover:text-brand-600">Alur Daftar</a>
+      <a href="#faq" class="block py-1.5 hover:text-brand-600">FAQ</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+            Purwakarta • Anak, Dewasa & Kelas Inklusi
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15]">
+            Belajar Renang Lebih Terarah, Aman, dan Menyenangkan.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            Kurikulum bertahap mulai dari pengenalan air, teknik empat gaya, kesehatan, hingga prestasi bersama pelatih berpengalaman di 5 kolam pilihan Purwakarta.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="bukaModalDaftar()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-full transition shadow-sm">
+              Coba Free Trial Gratis
+            </button>
+            <a href="#lokasi" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-6 py-3.5 rounded-full transition">
+              Cek Jadwal Kolam
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-sm border border-slate-100">
+            <!-- Ganti src ke 'assets/img/hero.webp' saat foto lokal sudah siap -->
+            <img
+              src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=900&q=80"
+              alt="Latihan renang anak di ArtSwimSchool Purwakarta"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Keunggulan Ringkas -->
+      <div class="grid sm:grid-cols-3 gap-6 mt-14 pt-10 border-t border-slate-100">
+        <div>
+          <p class="text-sm font-bold text-slate-900">5 Lokasi Kolam Purwakarta</p>
+          <p class="text-sm text-slate-500 mt-1">Pilih titik latihan terdekat dari rumah Anda.</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-900">Rasio Maksimal 1 : 5 Siswa</p>
+          <p class="text-sm text-slate-500 mt-1">Pengawasan fokus, aman, dan progres terukur.</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-900">Sesi Izin Tidak Hangus</p>
+          <p class="text-sm text-slate-500 mt-1">Tersedia jadwal pengganti (Make-Up Class).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROGRAM & BIAYA (TAB KATEGORI MINIMALIS) -->
+  <section id="program" class="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Program & Biaya Latihan</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Durasi 45–60 menit per sesi. Biaya registrasi awal Rp 100.000 dibayarkan hanya setelah cocok mengikuti <strong>Free Trial</strong>.
+        </p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="inline-flex p-1 bg-slate-200/70 rounded-full mt-8" role="tablist">
+        <button onclick="pilihTabProgram('grup')" id="tab-grup" class="tab-program px-5 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 shadow-sm transition">
+          Kelas Grup
+        </button>
+        <button onclick="pilihTabProgram('semiprivat')" id="tab-semiprivat" class="tab-program px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          Semi Privat
+        </button>
+        <button onclick="pilihTabProgram('privat')" id="tab-privat" class="tab-program px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          Privat (1-on-1)
+        </button>
+      </div>
+
+      <!-- Konten Tab 1: Kelas Grup -->
+      <div id="panel-grup" class="panel-program grid md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-white p-7 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Pemula</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Aqua Basic — 4 Sesi/Bulan</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Rp 300.000 <span class="text-xs font-normal text-slate-500">/ bulan</span></p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• 1x pertemuan per minggu (45–60 menit)</li>
+              <li>• Rasio 1 pelatih : maks. 5 siswa</li>
+              <li>• Fokus pengenalan air, pernapasan & meluncur</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Aqua Basic - 4 Sesi (Rp 300.000)')" class="mt-7 w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-600 text-sm font-semibold transition">
+            Pilih Paket Ini
+          </button>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl border-2 border-brand-600 flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Paling Diminati</span>
+              <span class="text-[11px] font-semibold bg-brand-50 text-brand-700 px-2.5 py-0.5 rounded-full">Progres Cepat</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Aqua Basic — 8 Sesi/Bulan</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Rp 450.000 <span class="text-xs font-normal text-slate-500">/ bulan</span></p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• 2x pertemuan per minggu (45–60 menit)</li>
+              <li>• Rasio 1 pelatih : maks. 5 siswa</li>
+              <li>• Adaptasi motorik & dasar gaya bebas/dada</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Aqua Basic - 8 Sesi (Rp 450.000)')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+            Pilih Paket Ini
+          </button>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Menengah & Prestasi</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Kelas Lanjutan</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Sesuai Evaluasi</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• Penyempurnaan 4 gaya renang (bebas, dada, punggung, kupu-kupu)</li>
+              <li>• Latihan ketahanan fisik & persiapan lomba</li>
+              <li>• Penempatan kelas setelah sesi assessment</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Kelas Lanjutan')" class="mt-7 w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-600 text-sm font-semibold transition">
+            Daftar Assessment
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Tab 2: Semi Privat -->
+      <div id="panel-semiprivat" class="panel-program hidden grid md:grid-cols-2 gap-6 mt-8 max-w-3xl">
+        <div class="bg-white p-7 rounded-2xl border border-slate-200/80 flex flex-col justify-between md:col-span-2">
+          <div>
+            <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Kelompok Mandiri</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Kelas Semi Privat (Minimal 2 Siswa)</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Rp 100.000 <span class="text-xs font-normal text-slate-500">/ sesi / siswa</span></p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• Cocok untuk kakak-adik, keluarga, atau teman sebaya (2–5 siswa)</li>
+              <li>• Durasi 45–60 menit per pertemuan dengan jadwal lebih fleksibel</li>
+              <li>• Materi disesuaikan dengan kemampuan masing-masing peserta</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Semi Privat (Rp 100.000/sesi/siswa)')" class="mt-7 sm:w-auto w-full py-2.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+            Daftar Semi Privat
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Tab 3: Privat -->
+      <div id="panel-privat" class="panel-program hidden grid md:grid-cols-2 gap-6 mt-8 max-w-4xl">
+        <div class="bg-white p-7 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fleksibel</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Privat Reguler (Per Sesi)</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Rp 150.000 <span class="text-xs font-normal text-slate-500">/ sesi</span></p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• Pendampingan penuh 1 pelatih : 1 siswa (45–60 menit)</li>
+              <li>• Ideal untuk anak pemalu, kelas dewasa, maupun kebutuhan khusus (inklusi)</li>
+              <li>• Waktu latihan menyesuaikan kesepakatan jadwal</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Privat Per Sesi (Rp 150.000)')" class="mt-7 w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-600 text-sm font-semibold transition">
+            Pilih Privat Reguler
+          </button>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl border-2 border-brand-600 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Paket Hemat 1-on-1</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Privat Paket 8 Sesi</h3>
+            <p class="text-2xl font-bold text-slate-900 mt-4">Rp 1.080.000 <span class="text-xs font-normal text-slate-500">/ 8 sesi</span></p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>• Lebih hemat Rp 120.000 dibanding tarif per sesi</li>
+              <li>• Pendampingan eksklusif 1 pelatih : 1 siswa (45–60 menit)</li>
+              <li>• Evaluasi progres bertahap di setiap pertemuan</li>
+            </ul>
+          </div>
+          <button onclick="bukaModalDaftar('Privat Paket 8 Sesi (Rp 1.080.000)')" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+            Pilih Paket 8 Sesi
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LOKASI KOLAM & JADWAL (PILL TABS INTERAKTIF) -->
+  <section id="lokasi" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Lokasi Kolam & Jadwal Latihan</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">Pilih lokasi kolam di Purwakarta untuk melihat hari latihan dan titik peta.</p>
+      </div>
+
+      <!-- Pill Buttons (Di-render via main.js) -->
+      <div id="poolTabs" class="flex flex-wrap gap-2.5 mt-8"></div>
+
+      <!-- Detail Kolam Aktif (Di-render via main.js) -->
+      <div id="poolDetailCard" class="mt-6 bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8"></div>
+    </div>
+  </section>
+
+  <!-- 5. ALUR PENDAFTARAN (3 LANGKAH) -->
+  <section id="alur" class="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Alur Pendaftaran Mudah</h2>
+
+      <div class="grid md:grid-cols-3 gap-8 mt-10">
+        <div class="space-y-3">
+          <span class="text-3xl font-bold text-brand-600">01</span>
+          <h3 class="text-lg font-bold text-slate-900">Isi Form Free Trial</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Daftarkan data calon siswa dan pilih lokasi kolam serta hari latihan yang diinginkan secara online.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <span class="text-3xl font-bold text-brand-600">02</span>
+          <h3 class="text-lg font-bold text-slate-900">Sesi Trial & Pemetaan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ikuti sesi uji coba gratis agar pelatih dapat memetakan kenyamanan air dan level kelas yang paling sesuai.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <span class="text-3xl font-bold text-brand-600">03</span>
+          <h3 class="text-lg font-bold text-slate-900">Registrasi & Mulai Latihan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Selesaikan biaya registrasi awal (Rp 100.000) dan paket pilihan, lalu mulai latihan sesuai jadwal rutin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALERI KEGIATAN & TESTIMONI -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Suasana Latihan di Kolam</h2>
+          <p class="text-slate-600 mt-1 text-sm sm:text-base">Dokumentasi kegiatan rutin siswa ArtSwimSchool di Purwakarta.</p>
+        </div>
+        <a href="https://www.instagram.com/artswim.school/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
+          Lihat selengkapnya di @artswim.school →
+        </a>
+      </div>
+
+      <!-- 4 Grid Galeri Seragam -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+        <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1560089000-7433a4ebbd64?auto=format&fit=crop&w=600&q=80" alt="Pengenalan air anak" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+        </div>
+        <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80" alt="Teknik gaya renang" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+        </div>
+        <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1600965962361-9035dbfd1c50?auto=format&fit=crop&w=600&q=80" alt="Pendampingan pelatih" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+        </div>
+        <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?auto=format&fit=crop&w=600&q=80" alt="Kelas renang kelompok" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+        </div>
+      </div>
+
+      <!-- 3 Testimoni Singkat -->
+      <div class="grid md:grid-cols-3 gap-6 mt-14">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <p class="text-sm text-slate-600 leading-relaxed">"Awalnya anak saya takut masuk air, tapi pendekatan pelatihnya sabar banget. Pertemuan ke-4 sudah berani meluncur sendiri."</p>
+          <p class="text-xs font-bold text-slate-900 mt-4">Bunda Rina — Wali Murid Kolam Anven</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <p class="text-sm text-slate-600 leading-relaxed">"Sangat terbantu dengan aturan izin tidak hangus. Kalau anak sedang sakit, jadwal bisa diganti di minggu berikutnya."</p>
+          <p class="text-xs font-bold text-slate-900 mt-4">Pak Hendra — Wali Murid Kolam AWB</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <p class="text-sm text-slate-600 leading-relaxed">"Kelompoknya kecil jadi anak tetap terpantau penuh oleh pelatih. Pilihan kolamnya juga dekat dari rumah."</p>
+          <p class="text-xs font-bold text-slate-900 mt-4">Ibu Sari — Wali Murid Kolam Armed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ (ACCORDION RINGKAS) -->
+  <section id="faq" class="py-16 sm:py-24 bg-slate-50/70 border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-center">Pertanyaan yang Sering Diajukan</h2>
+
+      <div class="mt-10 space-y-3" id="faqContainer">
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left text-sm font-semibold text-slate-900 flex justify-between items-center">
+            <span>Apakah jatah latihan hangus jika anak sakit atau berhalangan hadir?</span>
+            <span class="faq-icon text-slate-400 text-lg">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            Tidak hangus. Wali murid cukup menginformasikan izin sebelum jadwal latihan dimulai agar tim menjadwalkan sesi pengganti (<em>Make-Up Class</em>).
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left text-sm font-semibold text-slate-900 flex justify-between items-center">
+            <span>Kapan biaya registrasi Rp 100.000 dibayarkan?</span>
+            <span class="faq-icon text-slate-400 text-lg">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            Biaya registrasi Rp 100.000 hanya dibayarkan satu kali di awal setelah peserta mengikuti sesi <em>Free Trial</em> dan memutuskan melanjutkan program reguler.
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left text-sm font-semibold text-slate-900 flex justify-between items-center">
+            <span>Mulai usia berapa anak bisa bergabung, dan apakah ada kelas dewasa?</span>
+            <span class="faq-icon text-slate-400 text-lg">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            Peserta dapat bergabung mulai usia 3,5–4 tahun (setelah melewati observasi kesiapan air pada sesi <em>Free Trial</em>). Tersedia pula kelas khusus dewasa dan kelas inklusi (anak berkebutuhan khusus).
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left text-sm font-semibold text-slate-900 flex justify-between items-center">
+            <span>Perlengkapan apa saja yang wajib dibawa saat latihan?</span>
+            <span class="faq-icon text-slate-400 text-lg">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            Wajib mengenakan pakaian renang berbahan lycra/spandex (bukan kaus katun), kacamata renang, handuk, serta pakaian ganti. Pelampung latihan disediakan oleh pelatih.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER MINIMALIS -->
+  <footer class="bg-white border-t border-slate-200/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div>
+        <span class="font-bold text-slate-900">ArtSwimSchool</span> — Sekolah Renang Purwakarta, Jawa Barat.
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://www.instagram.com/artswim.school/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition">Instagram</a>
+        <button onclick="bukaModalDaftar()" class="hover:text-brand-600 transition">Daftar Free Trial</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP ADMIN -->
+  <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Admin"
+     class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 text-sm font-semibold transition">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline">Tanya Admin</span>
+  </a>
+
+  <!-- MODAL FORMULIR PENDAFTARAN FREE TRIAL -->
+  <div id="modalDaftar" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-xl relative">
+      <button onclick="tutupModalDaftar()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">
+        ✕
+      </button>
+
+      <!-- State Form -->
+      <div id="formContainer">
+        <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Formulir Online</span>
+        <h3 class="text-xl font-bold text-slate-900 mt-1">Daftar Free Trial / Program</h3>
+        <p class="text-xs text-slate-500 mt-1">Data otomatis diteruskan ke admin untuk penjadwalan sesi kolam.</p>
+
+        <form id="formPendaftaran" class="mt-5 space-y-4 text-sm">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap Calon Siswa *</label>
+            <input type="text" name="namaSiswa" required placeholder="Contoh: Muhammad Alif"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Usia Siswa *</label>
+              <input type="text" name="usia" required placeholder="Contoh: 7 tahun"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Jenis Kelamin *</label>
+              <select name="jenisKelamin" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 bg-white">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Wali Murid *</label>
+              <input type="text" name="namaWali" required placeholder="Nama Ayah / Bunda"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">No. WhatsApp Aktif *</label>
+              <input type="tel" name="noWa" required placeholder="0812xxxxxxxx"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Pilihan Lokasi Kolam *</label>
+            <select id="selectKolam" name="kolam" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 bg-white">
+              <option value="Anven Waterpark (Cipaisan)">Anven Waterpark (Cipaisan)</option>
+              <option value="Anugerah Waterpark / AWB (Cibening)">Anugerah Waterpark / AWB (Cibening)</option>
+              <option value="Green Valley (Cimaung)">Green Valley (Cimaung)</option>
+              <option value="Sthira Yudha Resimen Armed (Sadang)">Sthira Yudha Resimen Armed (Sadang)</option>
+              <option value="Jaya Tirta Abadi / JTA (Bojong)">Jaya Tirta Abadi / JTA (Bojong)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Pilihan Program *</label>
+            <select id="selectPaket" name="paket" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 bg-white">
+              <option value="Free Trial Class">Free Trial Class (Coba Gratis Dulu)</option>
+              <option value="Aqua Basic - 4 Sesi (Rp 300.000)">Aqua Basic - 4 Sesi (Rp 300.000)</option>
+              <option value="Aqua Basic - 8 Sesi (Rp 450.000)">Aqua Basic - 8 Sesi (Rp 450.000)</option>
+              <option value="Kelas Lanjutan">Kelas Lanjutan</option>
+              <option value="Semi Privat (Rp 100.000/sesi/siswa)">Semi Privat (Rp 100.000/sesi/siswa)</option>
+              <option value="Privat Per Sesi (Rp 150.000)">Privat Per Sesi (Rp 150.000)</option>
+              <option value="Privat Paket 8 Sesi (Rp 1.080.000)">Privat Paket 8 Sesi (Rp 1.080.000)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+            <input type="text" name="catatan" placeholder="Misal: hari yang diinginkan atau riwayat kesehatan"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600" />
+          </div>
+
+          <button type="submit" id="btnSubmitDaftar" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition">
+            Kirim Pendaftaran
+          </button>
+        </form>
+      </div>
+
+      <!-- State Sukses -->
+      <div id="successContainer" class="hidden text-center py-6 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h3 class="text-xl font-bold text-slate-900">Pendaftaran Diterima!</h3>
+        <p class="text-sm text-slate-600">Terima kasih, data calon siswa telah tercatat. Silakan konfirmasi jadwal sesi kolam ke WhatsApp Admin.</p>
+        <a id="btnKonfirmasiWa" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-block w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+          Konfirmasi via WhatsApp Admin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
